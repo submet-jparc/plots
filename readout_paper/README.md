@@ -2,4 +2,4 @@
 
 ## Paper Info
 - Submitted to NIM-A
-- [[Arxiv: https://doi.org/10.48550/arXiv.2609.08427]]
+- Arxiv: [[https://doi.org/10.48550/arXiv.2609.08427]]
