@@ -16,5 +16,5 @@
   5. `SUBMETStyle::DrawLabels(1.2e21, "Preliminary");`
 
 
-## `readout_paper`
+## <a href="readout_paper">`readout_paper`</a>
 - Plots included in the readout paper.
