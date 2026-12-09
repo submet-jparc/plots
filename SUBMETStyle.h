@@ -3,7 +3,6 @@
 ///   SUBMETStyle.h
 ///
 ///   ROOT-based SUBMET plotting style guide.
-///   Simplified from the CMS style (https://github.com/cms-cat/cmsstyle).
 ///
 ///   How to use:
 /// 1. `#include "SUBMETStyle.h"`
@@ -78,7 +77,7 @@ namespace SUBMETStyle
 		//----------------------------------------------------------
 		style -> SetPadTopMargin(.07);
 		style -> SetPadBottomMargin(.13);
-		style -> SetPadLeftMargin(.16);
+		style -> SetPadLeftMargin(.18);
 		style -> SetPadRightMargin(.05);
 
 
@@ -106,7 +105,7 @@ namespace SUBMETStyle
 		style -> SetTitleFont(42, "XYZ");
 		style -> SetTitleSize(.05, "XYZ");
 		style -> SetTitleOffset(1.15, "X");
-		style -> SetTitleOffset(1.45, "Y");
+		style -> SetTitleOffset(1.65, "Y");
 		style -> SetLabelFont(42, "XYZ");
 		style -> SetLabelSize(.042, "XYZ");
 		style -> SetLabelOffset(.01, "XYZ");
@@ -139,11 +138,11 @@ namespace SUBMETStyle
 		//----------------------------------------------------------
 		// ROOT scales these with the pad width, so wide canvases need smaller values
 		//----------------------------------------------------------
-		gStyle -> SetTitleOffset(square ? 1.45 : 1.1, "Y");
+		gStyle -> SetTitleOffset(square ? 1.65 : 1.25, "Y");
 
 
 		TCanvas* c = new TCanvas(name, name, square ? 600 : 800, 600);
-		c -> SetLeftMargin(square ? .16 : .12);
+		c -> SetLeftMargin(square ? .18 : .13);
 
 
 		return c;
