@@ -13,3 +13,8 @@
 - <img src="dt.png" height="600">
 - This script draws the timing resolution plot for the SUBMET readout paper. The in-chip dt distributions for 80 pairs were measured, and one of them is presented as a demonstration.
 - Running `root -q -b dt.C` generates a plot in PDF/PNG formats.
+
+## `waveform.C`
+- <img src="waveform.png" height="600">
+- A representative waveform of the DAQ.
+- Running `root -q -b waveform.C` generates a plot in PDF/PNG formats.
