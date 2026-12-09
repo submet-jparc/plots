@@ -8,7 +8,7 @@
 /// presented as a demonstration.
 ///
 /// - How to use
-///   Running `root -q -b dt.C` will generate a plot in PDF format.
+///   Running `root -q -b dt.C` generates a plot in PDF format.
 ///
 ///
 /// - Author
@@ -57,6 +57,7 @@ void dt()
 	hdt -> GetXaxis() -> SetTitle("#Delta#it{t} (ns)");
 	SUBMETStyle::DrawLabels(-1, "");
 	cdt -> SaveAs("dt.pdf");
+	cdt -> SaveAs("dt.png");
 
 
 
