@@ -100,29 +100,32 @@ void waveform()
 	//----------------------------------------------------------
 	// Additional styling
 	//----------------------------------------------------------
-	gr -> SetTitle(";Time (ns);Amplitude (mV)");
+	gr -> SetTitle(";Time (ns);Voltage (mV)");
 	gr -> SetLineColor(SUBMETStyle::Brick());
 	SUBMETStyle::DrawLabels(-1, "");
 	gr -> GetXaxis() -> SetLimits(0, 4950);
-	gr -> GetHistogram() -> SetMinimum(1000.);
-	gr -> GetHistogram() -> SetMaximum(1020.);
+	gr -> GetHistogram() -> SetMinimum(   0.);
+	gr -> GetHistogram() -> SetMaximum(ADCToV*4095);
 
 
 
 	///-----------------------------------------------------------------------------
 	/// Zoom in pulse
 	///-----------------------------------------------------------------------------
+	cwf -> Update();
+
+
 	//----------------------------------------------------------
 	// Pulse location, found by my eyes
 	//----------------------------------------------------------
-	const double t1 = 3620, t2 = 3740;
+	const double t1 = 3620., t2 = 3740.;
+	const double v1 = 1000., v2 = 1020.;
 
 
 	//----------------------------------------------------------
 	// Mark pulse location
 	//----------------------------------------------------------
-	cwf -> Update();
-	TBox* box = new TBox(t1, gPad -> GetUymin(), t2, gPad -> GetUymax());
+	TBox* box = new TBox(t1, v1, t2, v2);
 	box -> SetFillStyle(0);
 	box -> SetLineColor(SUBMETStyle::Teal());
 	box -> SetLineStyle(2);
@@ -130,9 +133,50 @@ void waveform()
 
 
 	//----------------------------------------------------------
-	// Inset pad: NDC coord (x1, y1, x2, y2)
+	// Get NDC coord of box's four vertices
 	//----------------------------------------------------------
-	TPad* inset = new TPad("inset", "inset", .12, .15, .72, .6);
+	const double uxmin = gPad -> GetUxmin(), uxmax = gPad -> GetUxmax();
+	const double uymin = gPad -> GetUymin(), uymax = gPad -> GetUymax();
+	const double L = gPad -> GetLeftMargin()  , R = gPad -> GetRightMargin();
+	const double B = gPad -> GetBottomMargin(), T = gPad -> GetTopMargin();
+	auto toNDCx = [&](double x) { return L + (x - uxmin) / (uxmax - uxmin) * (1. - L - R); };
+	auto toNDCy = [&](double y) { return B + (y - uymin) / (uymax - uymin) * (1. - B - T); };
+	const double bx1 = toNDCx(box -> GetX1()), bx2 = toNDCx(box -> GetX2());
+	const double by1 = toNDCy(box -> GetY1()), by2 = toNDCy(box -> GetY2());
+
+
+	//----------------------------------------------------------
+	// Inset pad coord (NDC) (x1, y1, x2, y2)
+	//----------------------------------------------------------
+	const double px1 = .12, py1 = .15, px2 = .72, py2 = .6;
+	const double mL  = .18, mB  = .18, mT  = .04, mR  = .04;
+
+
+	//----------------------------------------------------------
+	// Inset frame vertices
+	//----------------------------------------------------------
+	const double ix1 = px1 + mL * (px2 - px1);
+	const double ix2 = px2 - mR * (px2 - px1);
+	const double iy1 = py1 + mB * (py2 - py1);
+	const double iy2 = py2 - mT * (py2 - py1);
+
+
+	//----------------------------------------------------------
+	// Draw segments 
+	//----------------------------------------------------------
+	TLine l;
+	l . SetLineColor(SUBMETStyle::Teal());
+	l . SetLineStyle(2);  // Dashed
+	l . DrawLineNDC(bx1, by1, ix1, iy1);
+	l . DrawLineNDC(bx2, by1, ix2, iy1);
+	l . DrawLineNDC(bx1, by2, ix1, iy2);
+	l . DrawLineNDC(bx2, by2, ix2, iy2);
+
+
+	//----------------------------------------------------------
+	// Draw inset pad
+	//----------------------------------------------------------
+	TPad* inset = new TPad("inset", "inset", px1, py1, px2, py2);
 	inset -> SetFillStyle(4000); // transparent
 	inset -> SetLeftMargin(.18);
 	inset -> SetBottomMargin(.18);
@@ -148,6 +192,7 @@ void waveform()
 	TGraph* gz = (TGraph*) gr -> Clone("gz");
 	gz -> SetTitle(";;");
 	gz -> GetXaxis() -> SetRangeUser(t1, t2);
+	gz -> GetYaxis() -> SetRangeUser(v1, v2);
 	gz -> GetXaxis() -> SetLabelSize(.07);
 	gz -> GetYaxis() -> SetLabelSize(.07);
 	gz -> GetXaxis() -> SetNdivisions(505);
