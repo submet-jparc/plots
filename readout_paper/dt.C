@@ -37,7 +37,7 @@ void dt()
 	// Histogram naming convention is hdt_XXX_YYY.
 	// (XXX, YYY) runs like (000, 001), (002, 003), ..., (158, 159).
 	//----------------------------------------------------------
-	TH1D* hdt = (TH1D*) file -> Get("hdt_000_001");
+	TH1D* hdt = (TH1D*) file -> Get("hdt_022_023");
 
 
 
