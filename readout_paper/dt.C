@@ -38,6 +38,7 @@ void dt()
 	// (XXX, YYY) runs like (000, 001), (002, 003), ..., (158, 159).
 	//----------------------------------------------------------
 	TH1D* hdt = (TH1D*) file -> Get("hdt_022_023");
+	hdt -> SetTitle(";#Delta#it{t} (ns);");
 
 
 
@@ -54,7 +55,6 @@ void dt()
 	///-----------------------------------------------------------------------------
 	hdt -> Draw();
 	hdt -> SetFillColor(SUBMETStyle::Brick());
-	hdt -> GetXaxis() -> SetTitle("#Delta#it{t} (ns)");
 	SUBMETStyle::DrawLabels(-1, "");
 	cdt -> SaveAs("dt.pdf");
 	cdt -> SaveAs("dt.png");
