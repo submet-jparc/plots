@@ -54,6 +54,7 @@ void dt()
 	///-----------------------------------------------------------------------------
 	hdt -> Draw();
 	hdt -> SetFillColor(SUBMETStyle::Brick());
+	hdt -> GetXaxis() -> SetTitle("#Delta#it{t} (ns)");
 	SUBMETStyle::DrawLabels(-1, "");
 	cdt -> SaveAs("dt.pdf");
 
@@ -62,8 +63,8 @@ void dt()
 	///-----------------------------------------------------------------------------
 	/// Finalize
 	///-----------------------------------------------------------------------------
-	delete cdt;
-	file -> Close();
+//	delete cdt;
+//	file -> Close();
 
 
 	return;
