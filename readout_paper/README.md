@@ -1,4 +1,9 @@
-# Collection of Plots for the SUBMET Readout Paper
+<div align="center">
+  <h3 align="center">Readout Paper</h3>
+  <p align="center">
+    Collection of Plots for the SUBMET Readout Paper
+  </p>
+</div>
 
 ## Paper Info
 - Submitted to NIM-A
