@@ -167,6 +167,21 @@ void waveform()
 
 
 	///-----------------------------------------------------------------------------
+	/// Print info
+	///-----------------------------------------------------------------------------
+	const double event_mean_abe = ADCToV * event -> GetMeanABE();
+	const double event_rms_abe  = ADCToV * event -> GetRMSABE();
+
+	SUBMETPulse* pulse = event -> GetPulse(0);
+	const double pulse_time_is = SampleToNs * pulse -> GetISTime();
+
+	cout << "event_mean_abe = " << event_mean_abe << " mV" << endl;
+	cout << "event_rms_abe  = " << event_rms_abe  << " mV" << endl;
+	cout << "pulse_time_is  = " << pulse_time_is  << " ns" << endl;
+
+
+
+	///-----------------------------------------------------------------------------
 	/// Finalize
 	///-----------------------------------------------------------------------------
 //	delete gz;
