@@ -46,7 +46,7 @@ void dt()
 	// (XXX, YYY) runs like (000, 001), (002, 003), ..., (158, 159).
 	//----------------------------------------------------------
 	TH1D* hdt = (TH1D*) file -> Get("hdt_022_023");
-	hdt -> SetTitle(";#Delta#it{t} (ns);");
+	hdt -> SetTitle(";#Delta#it{t} (ns);Number of events");
 
 
 
