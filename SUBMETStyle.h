@@ -35,7 +35,8 @@
 namespace SUBMETStyle
 {
 	///-----------------------------------------------------------------------------
-	/// Warm, muted color set. Usage: h -> SetLineColor(SUBMETStyle::Brick());
+	/// Warm, muted color set.
+	/// Usage: h -> SetLineColor(SUBMETStyle::Brick());
 	/// Use them in this order.
 	///-----------------------------------------------------------------------------
 	inline Int_t Brick()   { static const Int_t c = TColor::GetColor("#9E3D32"); return c; }
