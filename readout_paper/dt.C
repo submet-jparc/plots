@@ -8,7 +8,7 @@
 /// presented as a demonstration.
 ///
 /// - How to use
-///   Running `root -q -b dt.C` generates a plot in PDF format.
+///   Running `root -q -b dt.C` generates a plot in PDF/PNG format.
 ///
 ///
 /// - Author
@@ -28,7 +28,7 @@
 void dt()
 {
 	///-----------------------------------------------------------------------------
-	/// Style
+	/// Apply style
 	///-----------------------------------------------------------------------------
 	SUBMETStyle::SetSUBMETStyle();
 
