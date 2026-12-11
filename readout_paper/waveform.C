@@ -5,6 +5,9 @@
 ///   A "good-looking" event, which includes a SPE pulse, has been selected.
 /// This script draws the trace to present a representative waveform of the DAQ.
 ///
+/// - Data source
+///   exp 6, run 11, board 7, channel 4, event 52
+///
 ///   Usage: `root -q -b waveform.C`
 ///
 ////////////////////////////////////////////////////////////////////////////////
