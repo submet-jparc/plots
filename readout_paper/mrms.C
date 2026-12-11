@@ -73,8 +73,8 @@ void mrms(const char* treeFile = "r00020_spill.root")
 	///-----------------------------------------------------------------------------
 	/// Fill hist
 	///-----------------------------------------------------------------------------
-	TH1D* hmrms = new TH1D("hmrms", "", 20, .3, .4);
-	hmrms -> SetTitle(";Mean of pedestal RMS (mV);Number of Channels");
+	TH1D* hmrms = new TH1D("hmrms", "", 50, .3, .4);
+	hmrms -> SetTitle(";#bar{#it{V}_{RMS}} (mV);Number of Channels");
 	for ( unsigned short int ch = 0; ch < 160; ++ch )
 	{
 		hmrms -> Fill(mrms[ch]);
