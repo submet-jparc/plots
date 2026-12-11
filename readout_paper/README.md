@@ -23,3 +23,8 @@
 - <img src="waveform.png" height="600">
 - A representative waveform of the DAQ.
 - Running `root -q -b waveform.C` generates a plot in PDF/PNG formats.
+
+## `mrms.C`
+- <img src="mrms.png" height="600">
+- Distribution of the mean pedestal RMS of the 160 readout channels.
+- Running `root -q -b 'waveform.C("tree_file.root")'` generates a plot in PDF/PNG formats.
